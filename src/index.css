@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-slate-300 font-sans overflow-x-hidden antialiased;
+  }
+}
+
+@layer utilities {
+  .enterprise-card {
+    @apply bg-cardBg backdrop-blur-xl border border-white/5 rounded-xl relative overflow-hidden transition-all duration-500 hover:border-primary/50 hover:shadow-[0_0_30px_rgba(0,255,65,0.15)] z-10;
+  }
+
+  .enterprise-card-gold {
+    @apply bg-cardBg backdrop-blur-xl border border-highlight/30 rounded-xl relative overflow-hidden transition-all duration-500 hover:border-highlight/80 hover:shadow-[0_0_30px_rgba(255,215,0,0.15)] z-10;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+  }
+  
+  .text-glow-gold {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  }
+
+  .glass-pill {
+    @apply bg-white/5 border border-white/10 backdrop-blur-md rounded-full text-white/80 hover:bg-white/10 hover:text-white transition-all duration-300;
+  }
+}
