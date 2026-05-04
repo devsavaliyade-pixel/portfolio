@@ -49,8 +49,8 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0 }
+  hidden: { opacity: 0, scale: 0.8 },
+  visible: { opacity: 1, scale: 1, transition: { type: "spring", bounce: 0.5 } }
 };
 
 const Skills = () => {
@@ -66,11 +66,23 @@ const Skills = () => {
           <span className="text-primary font-mono opacity-80 text-xl">01.</span> Skills & Core Competencies
         </h3>
         
-        {/* Changed to lg:grid-cols-3 to accommodate more categories gracefully */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {skillCategories.map((category, idx) => (
-            <div key={idx} className="flex flex-col">
-              <h4 className="text-sm font-semibold text-highlight uppercase tracking-widest mb-5 drop-shadow-[0_0_8px_rgba(255,215,0,0.5)]">{category.title}</h4>
+            <motion.div 
+              key={idx} 
+              className="flex flex-col category-card group"
+              variants={{
+                hidden: { opacity: 0, y: 30 },
+                visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, delay: idx * 0.1 } }
+              }}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+              whileHover={{ y: -5, transition: { type: "spring", stiffness: 400 } }}
+            >
+              <h4 className="text-sm font-bold text-highlight uppercase tracking-widest mb-6 drop-shadow-[0_0_8px_rgba(255,215,0,0.5)] group-hover:text-primary transition-colors duration-300 border-b border-white/10 pb-3">
+                {category.title}
+              </h4>
               <motion.div 
                 variants={containerVariants}
                 initial="hidden"
@@ -81,15 +93,14 @@ const Skills = () => {
                 {category.skills.map((skill, sIdx) => (
                   <motion.span 
                     variants={itemVariants}
-                    whileHover={{ scale: 1.05, borderColor: 'rgba(0,255,65,0.6)', color: '#00FF41', backgroundColor: 'rgba(0,255,65,0.05)' }}
                     key={sIdx} 
-                    className="px-4 py-2 bg-white/5 backdrop-blur-sm border border-white/10 text-slate-300 text-sm font-medium rounded-lg transition-colors cursor-default"
+                    className="skill-badge px-4 py-2"
                   >
                     {skill}
                   </motion.span>
                 ))}
               </motion.div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </motion.div>

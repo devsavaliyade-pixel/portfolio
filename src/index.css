@@ -28,4 +28,27 @@
   .glass-pill {
     @apply bg-white/5 border border-white/10 backdrop-blur-md rounded-full text-white/80 hover:bg-white/10 hover:text-white transition-all duration-300;
   }
+
+  .skill-badge {
+    @apply relative overflow-hidden bg-white/5 backdrop-blur-md border border-white/10 text-slate-300 text-sm font-semibold rounded-lg transition-all duration-300 z-10 cursor-default shadow-md;
+  }
+  
+  /* The glass sweeping shine effect */
+  .skill-badge::after {
+    content: '';
+    @apply absolute top-0 -left-[100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[25deg] transition-all duration-700 ease-out z-20 pointer-events-none;
+  }
+
+  .skill-badge:hover::after {
+    @apply left-[200%];
+  }
+
+  .skill-badge:hover {
+    @apply border-primary/60 text-primary bg-primary/10 -translate-y-1 scale-105;
+    box-shadow: 0 5px 20px rgba(0, 255, 65, 0.4), inset 0 0 10px rgba(0, 255, 65, 0.1);
+  }
+  
+  .category-card {
+    @apply relative p-6 rounded-2xl bg-cardBg border border-white/5 transition-all duration-500 hover:border-primary/30 hover:bg-white/5 hover:shadow-[0_0_40px_rgba(0,255,65,0.05)];
+  }
 }
